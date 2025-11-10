@@ -1,0 +1,72 @@
+body {
+  background-color: #f5f8fa !important;
+  color: #2c3e50;
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.navbar, .main-header {
+  background-color: #a7d8de !important;
+  color: #1a1a1a !important;
+  border-bottom: 1px solid #93c7cd !important;
+}
+
+.navbar a, .navbar .navbar-brand, .navbar .brand-link {
+  color: #1a1a1a !important;
+  font-weight: 600;
+}
+
+/*barra lateral izquierda*/
+.sidebar {
+  background-color: #e9eef2 !important;
+  color: #1a1a1a !important;
+  border-right: 1px solid #cdd6dc !important;
+}
+
+.sidebar a {
+  color: #1a1a1a !important;
+  font-weight: 500;
+  font-size: 13px !important;
+}
+
+.sidebar a:hover,
+.sidebar .nav-item:hover {
+  background-color: #d8e6eb !important;
+  color: #0d1b2a !important;
+}
+
+
+.sidebar .nav-header {
+    color: #2c3e50 !important;
+    font-weight: 600 !important;
+    font-size: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px;
+    margin-top: 10px !important;
+    margin-bottom: 5px !important;
+}
+
+/*color del item activo */
+.sidebar .nav-item a.active {
+    background-color: #cfe2f3 !important;
+    border-radius: 8px;
+    color: #000 !important;
+}
+
+.brand-link {
+    background-color: #a7d8de !important; /* mismo color que sidebar */
+    color: #2c3e50 !important; /* texto visible */
+    border-bottom: 1px solid #cfd8dc !important; /* línea sutil */
+}
+
+footer, .main-footer {
+  background-color: #a7d8de !important;
+  color: #1a1a1a !important;
+  border-top: 1px solid #93c7cd !important;
+}
+
+.login-logo img {
+    width: 130px !important;
+    height: auto !important;
+    border-radius: 50%; /* opcional: lo hace circular */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
