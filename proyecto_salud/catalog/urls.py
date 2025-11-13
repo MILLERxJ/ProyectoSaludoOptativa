@@ -1,11 +1,13 @@
 # catalog/urls.py
 from django.contrib import admin
+from django.shortcuts import redirect
 from django.urls import path
 from . import views
 
 app_name = 'catalog'
 
 urlpatterns = [
+    path('', lambda request: redirect('/pacientes/')),
     path('pacientes/', views.PacienteListView.as_view(), name='paciente_list'),
     path('nuevo/', views.PacienteCreateView.as_view(), name='paciente_create'),
     path('<str:pk>/', views.PacienteDetailView.as_view(), name='paciente_detail'),
