@@ -1,0 +1,124 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Paciente - {{ paciente.primerNombre }} {{ paciente.primerApellido }}</title>
+    <link rel="stylesheet" href="{% static 'css/pacientes.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="header-title">Detalle del Paciente</h1>
+            <nav class="nav">
+                <a href="{% url 'paciente_list' %}" class="btn btn-secondary">Volver al Listado</a>
+                <a href="{% url 'paciente_update' paciente.documentoComp %}" class="btn btn-warning">Editar</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="patient-detail">
+                <div class="detail-section">
+                    <h2 class="section-title">Información Personal</h2>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <strong>Documento:</strong> {{ paciente.documentoComp }}
+                        </div>
+                        <div class="detail-item">
+                            <strong>Tipo Documento:</strong> {{ paciente.tipoDocumento }}
+                        </div>
+                        <div class="detail-item">
+                            <strong>Nombres:</strong> {{ paciente.primerNombre }} {{ paciente.segundoNombre|default:"" }}
+                        </div>
+                        <div class="detail-item">
+                            <strong>Apellidos:</strong> {{ paciente.primerApellido }} {{ paciente.segundoApellido|default:"" }}
+                        </div>
+                        <div class="detail-item">
+                            <strong>Fecha Nacimiento:</strong> {{ paciente.fechaNacimiento }}
+                        </div>
+                        <div class="detail-item">
+                            <strong>Sexo Biológico:</strong> {{ paciente.get_sexoBiologico_display }}
+                        </div>
+                        <div class="detail-item">
+                            <strong>Identidad de Género:</strong> {{ paciente.get_identidadGenero_display }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2 class="section-title">Datos Demográficos</h2>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <strong>Pertenencia Étnica:</strong> {{ paciente.idEtnia|default:"No especificado" }}
+                        </div>
+                        <div class="detail-item">
+                            <strong>Comunidad:</strong> {{ paciente.idComunidad|default:"No especificado" }}
+                        </div>
+                        <div class="detail-item">
+                            <strong>Municipio Residencia:</strong> {{ paciente.codigoMunicipioActual|default:"No especificado" }}
+                        </div>
+                        <div class="detail-item">
+                            <strong>Ocupación:</strong> {{ paciente.codigoOcupacion|default:"No especificado" }}
+                        </div>
+                        <div class="detail-item">
+                            <strong>Prestador Servicio:</strong> {{ paciente.codigoEntidad|default:"No especificado" }}
+                        </div>
+                    </div>
+                </div>
+
+                {% if nacionalidades %}
+                <div class="detail-section">
+                    <h2 class="section-title">Nacionalidades</h2>
+                    <div class="tags-container">
+                        {% for nacionalidad in nacionalidades %}
+                        <span class="tag">{{ nacionalidad.codigoPais }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if discapacidades %}
+                <div class="detail-section">
+                    <h2 class="section-title">Discapacidades</h2>
+                    <div class="tags-container">
+                        {% for discapacidad in discapacidades %}
+                        <span class="tag">{{ discapacidad.codigoDiscapacidad }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if contactos %}
+                <div class="detail-section">
+                    <h2 class="section-title">Contactos con Servicios de Salud</h2>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Número Contacto</th>
+                                    <th>Fecha/Hora</th>
+                                    <th>Modalidad</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for contacto in contactos %}
+                                <tr>
+                                    <td>{{ contacto.numContacto }}</td>
+                                    <td>{{ contacto.fechaHoraAtencion }}</td>
+                                    <td>{{ contacto.idModalidadServicio }}</td>
+                                    <td>{{ contacto.estadoAtencion }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

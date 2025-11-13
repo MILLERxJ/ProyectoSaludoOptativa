@@ -24,7 +24,7 @@ se implementarán en la siguiente sección.
 #==============================================================
 #Entidad: Comunidad
 #--------------------------------------------------------------
-#Representa la comunidad a la que pertenece el paciente.
+#Representa la comunidad a la que pertenece el catalog.
 #Ejemplo: indígena, afrodescendiente, raizal, ROM, etc.
 #==============================================================
 
@@ -45,7 +45,7 @@ class Comunidad(models.Model):
 #==============================================================
 #Entidad: PertenenciaEtnica
 #--------------------------------------------------------------
-#Define el grupo étnico declarado por el paciente.
+#Define el grupo étnico declarado por el catalog.
 #Ejemplo: mestizo, indígena, afrocolombiano, etc.
 # ==============================================================
 
@@ -75,8 +75,8 @@ class TipoDocumentoPaciente(models.Model):
     descripcion = models.CharField(max_length=30)
 
     class Meta:
-        verbose_name = "Tipo de documento del paciente"
-        verbose_name_plural = "Tipos de documento del paciente"
+        verbose_name = "Tipo de documento del catalog"
+        verbose_name_plural = "Tipos de documento del catalog"
         ordering = ['tipoDocumento']
         db_table = 'TipoDocumentoPaciente'
 
@@ -95,8 +95,8 @@ class OcupacionPaciente(models.Model):
     nombreOcupacion = models.CharField(max_length=200)
 
     class Meta:
-        verbose_name = "Ocupación del paciente"
-        verbose_name_plural = "Ocupaciones del paciente"
+        verbose_name = "Ocupación del catalog"
+        verbose_name_plural = "Ocupaciones del catalog"
         ordering = ['codigoOcupacion']
         db_table = 'OcupacionPaciente'
 
@@ -107,7 +107,7 @@ class OcupacionPaciente(models.Model):
 #==============================================================
 #Entidad: MunicipioResidenciaActual
 #--------------------------------------------------------------
-#Representa el municipio donde actualmente reside el paciente.
+#Representa el municipio donde actualmente reside el catalog.
 #Se codifica con los códigos DANE.
 #==============================================================
 
@@ -230,7 +230,7 @@ class Modalidad(models.Model):
 #==============================================================
 #Entidad: VialIngresoUsuario
 #--------------------------------------------------------------
-#Indica la vía por la cual el paciente ingresa al servicio (ej. remisión, urgencia, etc.).
+#Indica la vía por la cual el catalog ingresa al servicio (ej. remisión, urgencia, etc.).
 #==============================================================
 
 class VialIngresoUsuario(models.Model):
@@ -294,13 +294,13 @@ class EnfermedadHuerfana(models.Model):
 #Entidad: Paciente
 #NOTA: no agregar al admin todavía (según el enunciado del proyecto).
 #--------------------------------------------------------------
-#Representa los datos personales básicos del paciente.
+#Representa los datos personales básicos del catalog.
 #Esta es la entidad central del sistema.
 #==============================================================
 
 #---------
 # * on_delete=models.PROTECT * es para evitar que se borre el registro si hay otros que lo usan.
-# * on_delete=models.SET_NULL * en lugar de borrar al paciente, le pone el valor NULL en esa relación. Solo funciona si el campo permite null=True.
+# * on_delete=models.SET_NULL * en lugar de borrar al catalog, le pone el valor NULL en esa relación. Solo funciona si el campo permite null=True.
 # * on_delete=models.CASCADE * si eliminas el registro padre, también se borran los hijos relacionados.
 # * unique_together = * se usa para evitar duplicados combinando varios campos.
 # * models.AutoField * es un campo entero que se incrementa automáticamente cada vez que insertas un nuevo registro en la tabla.
@@ -323,7 +323,7 @@ class Paciente(models.Model):
                                               blank=True, verbose_name="Municipio de residencia actual")
     #-
     codigoOcupacion = models.ForeignKey('OcupacionPaciente', on_delete=models.SET_NULL, null=True, blank=True,
-                                        verbose_name="Ocupación del paciente")
+                                        verbose_name="Ocupación del catalog")
     #-
     codigoEntidad = models.ForeignKey('PrestadorServicio', on_delete=models.SET_NULL, null=True, blank=True,
                                       verbose_name="Prestador asociado")
@@ -351,7 +351,7 @@ class Paciente(models.Model):
 #Entidad: NacionalidadPaciente
 #NOTA: esta entidad ya de por si conecta a Paciente con País, así que no veo razón para que haya el FK de Paises en Paciente.
 #--------------------------------------------------------------
-#Relaciona al paciente con uno o varios países de nacionalidad.
+#Relaciona al catalog con uno o varios países de nacionalidad.
 #==============================================================
 
 class NacionalidadPaciente(models.Model):
@@ -359,7 +359,7 @@ class NacionalidadPaciente(models.Model):
     codigoPais = models.ForeignKey('Paises', on_delete=models.PROTECT, verbose_name="País")
 
     class Meta:
-        verbose_name = "Nacionalidad del paciente"
+        verbose_name = "Nacionalidad del catalog"
         verbose_name_plural = "Nacionalidades de los pacientes"
         db_table = 'NacionalidadPaciente'
         unique_together = ('documentoComp', 'codigoPais')
@@ -371,7 +371,7 @@ class NacionalidadPaciente(models.Model):
 #==============================================================
 #Entidad: DiscapacidadPaciente
 #--------------------------------------------------------------
-#Asocia al paciente con categorías de discapacidad.
+#Asocia al catalog con categorías de discapacidad.
 #==============================================================
 
 class DiscapacidadPaciente(models.Model):
@@ -379,7 +379,7 @@ class DiscapacidadPaciente(models.Model):
     codigoDiscapacidad = models.ForeignKey('CategoriaDiscapacidad', on_delete=models.PROTECT, verbose_name="Categoría de discapacidad")
 
     class Meta:
-        verbose_name = "Discapacidad del paciente"
+        verbose_name = "Discapacidad del catalog"
         verbose_name_plural = "Discapacidades de los pacientes"
         db_table = 'DiscapacidadPaciente'
         unique_together = ('documentoComp', 'codigoDiscapacidad')
@@ -391,7 +391,7 @@ class DiscapacidadPaciente(models.Model):
 #==============================================================
 #Entidad: VoluntadAnticipada
 #--------------------------------------------------------------
-#Documento legal donde el paciente expresa su voluntad anticipada.
+#Documento legal donde el catalog expresa su voluntad anticipada.
 #==============================================================
 
 class VoluntadAnticipada(models.Model):
@@ -414,7 +414,7 @@ class VoluntadAnticipada(models.Model):
 #==============================================================
 #Entidad: OposicionPresuncionDonacion
 #--------------------------------------------------------------
-#Registra la oposición del paciente a la presunción legal de donación.
+#Registra la oposición del catalog a la presunción legal de donación.
 #==============================================================
 
 class OposicionPresuncionDonacion(models.Model):
@@ -435,7 +435,7 @@ class OposicionPresuncionDonacion(models.Model):
 #==============================================================
 # Entidad: ContactoServicioSalud
 #--------------------------------------------------------------
-#Registra la atención o contacto del paciente con el servicio.
+#Registra la atención o contacto del catalog con el servicio.
 #==============================================================
 
 class ContactoServicioSalud(models.Model):
@@ -469,7 +469,7 @@ class ContactoServicioSalud(models.Model):
 #==============================================================
 #Entidad: DiagnosticoIngreso
 #--------------------------------------------------------------
-# Registro del diagnóstico del paciente al ingreso del servicio.
+# Registro del diagnóstico del catalog al ingreso del servicio.
 #==============================================================
 
 class DiagnosticoIngreso(models.Model):

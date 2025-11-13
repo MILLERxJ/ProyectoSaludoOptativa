@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Eliminación</title>
+    <link rel="stylesheet" href="{% static 'css/pacientes.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="header-title">Confirmar Eliminación</h1>
+            <nav class="nav">
+                <a href="{% url 'paciente_list' %}" class="btn btn-secondary">Volver al Listado</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="delete-confirmation">
+                <h2>¿Está seguro que desea eliminar al paciente?</h2>
+                <div class="patient-preview">
+                    <h3>{{ paciente.primerNombre }} {{ paciente.primerApellido }}</h3>
+                    <p><strong>Documento:</strong> {{ paciente.documentoComp }}</p>
+                    <p><strong>Fecha de Nacimiento:</strong> {{ paciente.fechaNacimiento }}</p>
+                </div>
+
+                <form method="post" class="delete-form">
+                    {% csrf_token %}
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-danger">Sí, Eliminar</button>
+                        <a href="{% url 'paciente_list' %}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+
+                <div class="warning-message">
+                    <p><strong>Advertencia:</strong> Esta acción no se puede deshacer y eliminará todos los registros asociados al paciente.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

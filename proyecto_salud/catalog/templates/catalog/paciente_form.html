@@ -1,0 +1,32 @@
+<!-- templates/catalog/paciente_form.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if form.instance.pk %}Editar{% else %}Nuevo{% endif %} Paciente</title>
+     <link rel="stylesheet" href="{% static 'pacientes/pacientes.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="header-title">{% if form.instance.pk %}Editar{% else %}Nuevo{% endif %} Paciente</h1>
+            <nav class="nav">
+                <a href="{% url 'catalog:paciente_list' %}" class="btn btn-secondary">Volver al Listado</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <form method="post" class="patient-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <a href="{% url 'catalog:paciente_list' %}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>

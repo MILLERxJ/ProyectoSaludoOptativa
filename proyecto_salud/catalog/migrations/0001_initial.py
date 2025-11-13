@@ -110,8 +110,8 @@ class Migration(migrations.Migration):
                 ('nombreOcupacion', models.CharField(max_length=200)),
             ],
             options={
-                'verbose_name': 'Ocupación del paciente',
-                'verbose_name_plural': 'Ocupaciones del paciente',
+                'verbose_name': 'Ocupación del catalog',
+                'verbose_name_plural': 'Ocupaciones del catalog',
                 'db_table': 'OcupacionPaciente',
                 'ordering': ['codigoOcupacion'],
             },
@@ -164,8 +164,8 @@ class Migration(migrations.Migration):
                 ('descripcion', models.CharField(max_length=30)),
             ],
             options={
-                'verbose_name': 'Tipo de documento del paciente',
-                'verbose_name_plural': 'Tipos de documento del paciente',
+                'verbose_name': 'Tipo de documento del catalog',
+                'verbose_name_plural': 'Tipos de documento del catalog',
                 'db_table': 'TipoDocumentoPaciente',
                 'ordering': ['tipoDocumento'],
             },
@@ -233,7 +233,7 @@ class Migration(migrations.Migration):
                 ('sexoBiologico', models.CharField(choices=[('M', 'Masculino'), ('F', 'Femenino')], max_length=2)),
                 ('identidadGenero', models.CharField(choices=[('C', 'Cisgénero'), ('T', 'Transgénero'), ('N', 'Neutro')], default='C', max_length=2)),
                 ('codigoMunicipioActual', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to='catalog.municipioresidenciaactual', verbose_name='Municipio de residencia actual')),
-                ('codigoOcupacion', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to='catalog.ocupacionpaciente', verbose_name='Ocupación del paciente')),
+                ('codigoOcupacion', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to='catalog.ocupacionpaciente', verbose_name='Ocupación del catalog')),
                 ('idComunidad', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to='catalog.comunidad', verbose_name='Comunidad')),
                 ('idEtnia', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to='catalog.pertenenciaetnica', verbose_name='Pertenencia étnica')),
                 ('codigoEntidad', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to='catalog.prestadorservicio', verbose_name='Prestador asociado')),
@@ -251,7 +251,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('manifiesto', models.CharField(max_length=2, primary_key=True, serialize=False)),
                 ('fecha', models.DateField()),
-                ('documentoComp', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='catalog.paciente', verbose_name='Paciente')),
+                ('documentoComp', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='catalog.catalog', verbose_name='Paciente')),
             ],
             options={
                 'verbose_name': 'Oposición a presunción de donación',
@@ -263,7 +263,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='contactoserviciosalud',
             name='documentoComp',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='catalog.paciente', verbose_name='Paciente'),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='catalog.catalog', verbose_name='Paciente'),
         ),
         migrations.AddField(
             model_name='contactoserviciosalud',
@@ -282,7 +282,7 @@ class Migration(migrations.Migration):
                 ('documentoVoluntadAnticipada', models.CharField(max_length=2)),
                 ('fechaVolAnticipada', models.DateField()),
                 ('codigoEntidad', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='catalog.prestadorservicio', verbose_name='Entidad registrada')),
-                ('documentoComp', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='catalog.paciente', verbose_name='Paciente')),
+                ('documentoComp', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='catalog.catalog', verbose_name='Paciente')),
             ],
             options={
                 'verbose_name': 'Voluntad anticipada',
@@ -296,10 +296,10 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('codigoDiscapacidad', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='catalog.categoriadiscapacidad', verbose_name='Categoría de discapacidad')),
-                ('documentoComp', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='catalog.paciente', verbose_name='Paciente')),
+                ('documentoComp', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='catalog.catalog', verbose_name='Paciente')),
             ],
             options={
-                'verbose_name': 'Discapacidad del paciente',
+                'verbose_name': 'Discapacidad del catalog',
                 'verbose_name_plural': 'Discapacidades de los pacientes',
                 'db_table': 'DiscapacidadPaciente',
                 'unique_together': {('documentoComp', 'codigoDiscapacidad')},
@@ -309,11 +309,11 @@ class Migration(migrations.Migration):
             name='NacionalidadPaciente',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('documentoComp', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='catalog.paciente', verbose_name='Paciente')),
+                ('documentoComp', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='catalog.catalog', verbose_name='Paciente')),
                 ('codigoPais', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='catalog.paises', verbose_name='País')),
             ],
             options={
-                'verbose_name': 'Nacionalidad del paciente',
+                'verbose_name': 'Nacionalidad del catalog',
                 'verbose_name_plural': 'Nacionalidades de los pacientes',
                 'db_table': 'NacionalidadPaciente',
                 'unique_together': {('documentoComp', 'codigoPais')},
